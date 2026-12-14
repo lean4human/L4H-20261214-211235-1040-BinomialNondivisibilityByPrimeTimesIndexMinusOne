@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-211235-1040-BinomialNondivisibilityByPrimeTimesIndexMinusOne",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "80f8c21695e89bdfcdf02e48e391aa1ebcb985a13af54869c88aa1a5b17a401b",
+      "source": {
+        "revision": "0c55291b9c59d7208923418a7d337121b6e87f6d",
+        "path": "README.md",
+        "sha256": "ada0da7cbfcfa38cb9b418c560128e5f3c831c02a6904b0bc266ed1490de87d6",
+        "authors": [
+          "Victor J. W. Guo",
+          "Christian Krattenthaler"
+        ],
+        "locator": "Conjecture Seven dot Two, quoted as Conjecture One dot One on printed page 429 of He and Yuan’s article.",
+        "prior_credit": "Guo and Krattenthaler posed the conjecture. He and Yuan prove that there are infinitely many witnesses when the upper-index multiplier differs from every value obtained by subtracting the prime from one of its powers of exponent at least two. He and Yuan also credit Yaqubi and Mirzavaziri with earlier partial results."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every odd prime $p$ and every pair of positive integers $a>b$, there exists a positive integer $n$ such that\n\n$$\\binom{an}{bn}\\not\\equiv 0 \\pmod{pn-1}.$$",
+          "title": "Guo–Krattenthaler conjecture on binomial nondivisibility by a linear modulus",
+          "value": "The conjecture asks whether the linear modulus can divide the binomial coefficient at every positive index for a fixed choice of prime and index multipliers. It includes the parameter family left open by He and Yuan’s partial result."
+        },
+        "zh": {
+          "statement": "对每个奇素数 $p$ 和任意一对满足 $a>b$ 的正整数 $a,b$，存在正整数 $n$，使得\n\n$$\\binom{an}{bn}\\not\\equiv 0 \\pmod{pn-1}.$$",
+          "title": "Guo–Krattenthaler 关于线性模数下二项式系数非整除性的猜想",
+          "value": "此猜想询问，在固定素数及二项式上下项的倍数参数后，线性模数是否可能在每个正整数指标处都整除该二项式系数。猜想涵盖 He 与 Yuan 的部分结果所留出的参数族。"
+        }
+      }
+    }
+  }
 }
