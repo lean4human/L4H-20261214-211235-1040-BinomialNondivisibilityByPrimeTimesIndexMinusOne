@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "p = 3 合格。p = 0 或 1 时素性不成立，p = 2 时奇性不成立，p = 9 时素性不成立。",
+      "clause": "odd-prime",
+      "conclusion": "所有奇素数都在题域，p 无上界。p 对 a 或 b 的整除关系可任意取值。",
+      "definitions": "Nat.Prime p 是自然数素性。Odd p 等价于 p 可写作 2t+1，其中 t 为自然数。",
+      "dependencies": "自然数素性与奇性谓词。由最小素数和排除偶数得到 p ≥ 3，供模数下界使用。",
+      "hypotheses": "素性给出 p ≥ 2，奇性排除 p = 2，因此 p ≥ 3。这两个前提共同表达原文的 odd prime。",
+      "nonvacuity": "p = 3、a = 2、b = 1 合格。n = 2 时模数 5 不整除 C(4,2) = 6。",
+      "quantifiers": "开头的全称绑定允许任取 p、a、b 为自然数。后续蕴含将每个满足 Nat.Prime p 与 Odd p 的 p 纳入结论。",
+      "scope_and_credit": "逐字证据见 README 第 5 行及 Target 第 4 行。Guo–Krattenthaler 猜想的奇素数假设见 He–Yuan 印刷第 429 页。其定理 1.2 使用普通素数及额外参数条件。https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=1 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=2",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "(a,b) = (2,1) 实现最小边界，a = b 与 b = 0 使前提失败。若 a = p²−p，仍可取 b = 1。",
+      "clause": "positive-ordered-multipliers",
+      "conclusion": "固定 p 后仍覆盖所有 0 < b < a，包括 a = pᵘ−p 且 u ≥ 2 时的每个合格 b。",
+      "definitions": "原文 a > b 且二者为正整数，在自然数上等价于 0 < b 与 b < a。",
+      "dependencies": "自然数严格次序及其传递性。与原文的整数题域互译依赖正整数到自然数的一一对应。",
+      "hypotheses": "由 0 < b < a 的传递性得 0 < a，两条 Lean 前提已表达原文的正性和严格顺序。",
+      "nonvacuity": "p = 3、a = 6、b = 1 位于推论 1.3 未覆盖的参数域。n = 2 时 C(12,2) = 66，余数为 1。",
+      "quantifiers": "每个 p 下，a 与 b 独立全称量化。命题对每个满足两项次序前提的有序对给出存在性结论。",
+      "scope_and_credit": "逐字证据见 README 第 5 行及 Target 第 4 行。猜想的参数范围见印刷第 429 页，He–Yuan 给部分结果时才加入关于 a 的限制。https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=1 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=2",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n = 1 允许成为见证。0 < n 排除 n = 0，此时自然数减法会给模数 0，而 C(0,0) = 1。",
+      "clause": "positive-witness",
+      "conclusion": "经典量词否定把 ¬∀ n ≥ 1, D(n) 改写为 ∃ n ≥ 1, ¬D(n)，其中 D(n) 表示原文的整除关系。反向由给定见证直接反驳全称整除。",
+      "definitions": "自然数上的 0 < n 等价于 n ≥ 1，正好是原文全称整除命题中的指标范围。",
+      "dependencies": "自然数正性及经典量词否定。证明这种陈述形式等价只需命题逻辑和题域解释。",
+      "hypotheses": "固定 p 后，原文否定存在正整数 a > b 满足对所有 n ≥ 1 的整除。对每对合格 a、b，该否定给出对正整数 n 的全称整除命题的否定。",
+      "nonvacuity": "p = 3、a = 2、b = 1 时，n = 1 无法见证，n = 2 给出见证。存在量词允许随参数选择正整数。",
+      "quantifiers": "固定 p、a、b 并引入四项前提后，存在量词绑定 n。0 < n 与非整除由该同一个 n 同时满足。",
+      "scope_and_credit": "逐字证据见 README 第 5 行及 Target 第 5 行。原文中的 for all n ≥ 1 位于所否定的反例条件内。He–Yuan 的无穷见证结论属于附加条件下的加强。https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=1 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=2",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n = 1 时为 C(a,b)，b = 1 时为 C(an,n)。在全部题域中系数为正。",
+      "clause": "binomial-coefficient",
+      "conclusion": "Target 取的系数是 C(an,bn)。上下标使用同一个 n，且均为零偏移。",
+      "definitions": "Nat.choose 的第一个参数是上标，第二个参数是下标。对 0 ≤ K ≤ N，Nat.choose N K 等于 N! 除以 K! 与 (N−K)! 的乘积。",
+      "dependencies": "自然数乘法对严格次序的保持，以及普通二项式系数与 Nat.choose 在题域内的定义一致性。",
+      "hypotheses": "乘以正整数 n 保持 b < a，故 0 < bn < an。原文的越界取零约定在这里不会触发。",
+      "nonvacuity": "取 a = 2、b = 1、n = 2，两个参数分别为 4 和 2，Nat.choose 对应 C(4,2) = 6。",
+      "quantifiers": "给定 a、b 与候选 n，两个自然数乘积 a*n、b*n 确定一个二项式系数。",
+      "scope_and_credit": "逐字证据见 README 第 15 行及 Target 第 5 行。定义和猜想中的零偏移系数见印刷第 429 页，定理 1.2 的 β 是部分结果所允许的推广。https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=1 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=2",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "p = 3、n = 1 给出最小模数 2。p = 3、n = 2 给出 5，因而可识别早期记录中会给出 8 的指数误录。",
+      "clause": "linear-modulus",
+      "conclusion": "Target 使用 pn−1。固定 p 时每把 n 增加一，模数恰增加 p，符合原文所写乘积。",
+      "definitions": "p * n - 1 表示自然数乘积减一。因为 p ≥ 3 且 n ≥ 1，p*n ≥ 3，自然数减法与通常整数减法在此同值。",
+      "dependencies": "自然数乘法与减法、p ≥ 3 以及 n ≥ 1。He–Yuan 的推论取 γ = 1，使用相同的模数。",
+      "hypotheses": "奇素性和正见证条件保证 p*n−1 ≥ 2。整数模同余与自然数整除之间可用正模数作转换。",
+      "nonvacuity": "p = 3、a = 2、b = 1、n = 2 使真实模数为 5 并满足冻结的非整除式。",
+      "quantifiers": "每个固定的奇素数 p 和候选正整数 n 确定一个模数。该值随 n 线性变化。",
+      "scope_and_credit": "逐字证据见 README 第 7 行及 Target 第 5 行。印刷第 429 页原文公式显示 pn−1，印刷第 430 页推论 1.3 再次使用该模数。https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=1 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=2",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 d 恰好等于 C 时非整除失败，例如 p = 3、a = 2、b = 1、n = 1。d 可以是合数，例如 p = 3、n = 3 时 d = 8，取 a = 2、b = 1 得 C(6,3) = 20，在模 8 时余 4。",
+      "clause": "nondivisibility",
+      "conclusion": "在猜想的全参数域内，原文所禁止的反例恰是某个固定三元组使每个正 n 都有 d ∣ C。其否定等价于冻结的正见证非整除式。部分定理以 q 整除 d 且 q 不整除 C 推得 d 不整除 C，因为若 d 整除 C，整除的传递性便给出 q 整除 C。",
+      "definitions": "对正整数 d 及自然数 C，按除法算法可写 C = dq+r，且 0 ≤ r < d。C 模 d 同余于零当且仅当 r = 0，亦即存在自然数 q 使 C = dq。于是余数非零等价于 ¬ (d ∣ C)。",
+      "dependencies": "除法算法、自然数与整数中的整除对应、整除传递性和经典量词否定。完整目标的假设及结论均由冻结 Target 表达。",
+      "hypotheses": "取 d = pn−1 ≥ 2，C = C(an,bn)。正下标条件保证 C 是通常的自然数二项式系数。",
+      "nonvacuity": "例 p = 3、a = 2、b = 1、n = 3 给出非整除，且 8 与 20 的最大公因数为 4，说明结论只需余数非零。",
+      "quantifiers": "每一组满足假设的 p、a、b 需要一个正整数 n，使该 n 生成的模数不整除该 n 生成的系数。",
+      "scope_and_credit": "逐字证据见 README 第 7 行及 Target 第 5 行。非整除是 Guo–Krattenthaler 原猜想的正见证表述。He–Yuan 的已证结论有附加参数条件。https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=1 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=2 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=13",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a4c3c70e161f41df62ed28586a885f634128d98bc9cd3735bf3d7f39138b2a1d",
+  "repository": "lean4human/L4H-20261214-211235-1040-BinomialNondivisibilityByPrimeTimesIndexMinusOne",
+  "reviewer_operation": "site-review-bFz_13Nt39sNXVQ0_psWRqaWIs8qECS7Ch6ihATEyOs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "永久题号 L4H-20261214-211235-1040-BinomialNondivisibilityByPrimeTimesIndexMinusOne，冻结修订 1，源提交 0c55291b9c59d7208923418a7d337121b6e87f6d。review-context 与 HTTP 200 管理回执正文相等，冻结状态为 awaiting_review，登记仓库及出版坐标与该上下文相符。冻结 README 第 1、5 至 7、11、15 行的标题、题面、来源及假设与登记正文、英文翻译、预览及出版请求相符。登记和出版请求中的 leanStatement 解码后均与冻结 Target.lean 逐字节相同，含末尾换行。实施目录内 Target.lean 也与冻结文件逐字节相同。重算目标 SHA-256 为 80f8c21695e89bdfcdf02e48e391aa1ebcb985a13af54869c88aa1a5b17a401b，与管理坐标一致。六对引文分别逐字出现在冻结 README 与 Target。\n\n固定 He–Yuan PDF 的 SHA-256 为 41b9acbfa2d796542cd4564c8bafc242baed7bec59bd2d47d5100eca237dcfd5，与来源清单一致。直接从该 PDF 读取的印刷第 429 页将猜想 1.1 标为 [4, Conjecture 7.2]，公式写作 C(an,bn) ≡ 0 (mod pn−1)，下一行限定所有 n ≥ 1。该页给出普通二项式定义。印刷第 448 页参考文献 [4] 给出 Guo 和 Krattenthaler 的 2014 年期刊出处。归功与原编号经论文的明确引文及参考文献核对。本次所给固定原文是 He–Yuan 的转引，原刊独立副本未在随附材料中提供。早期相关线索 identity.json 与其引用的前序报告误录指数模数 pⁿ−1。固定 PDF、出版请求、正式登记、README 和 Target 均使用线性模数 pn−1。两式可实质区分，例如 p = 3、a = 5、b = 1、n = 2 时 C(10,2) = 45，5 整除 45，而 8 不整除 45。https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=1 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=20\n\n印刷第 430 页记载 Yaqubi 与 Mirzavaziri 在 ab 模 p 非零时证明了猜想，并在 p 整除 a 时给出部分证明。He 与 Yuan 的定理 1.2 对 aγ ≠ pᵘ−p（每个整数 u ≥ 2）给出无穷多个正整数 n 的结果，允许下标偏移 β。取 γ = 1、β = 0 即得推论 1.3 的零偏移情形。印刷第 441 页第四节的证明段首排作 Proof of Theorem 1.1，段末明确写明完成定理 1.2，段中假设与含 β、γ 的结论也对应定理 1.2。具体取素数 q ∣ p+aγ 且 q ≠ p，因此 q 不整除 aγ。由 Euler 定理，nₘ = (q^(mφ(a))−1)/a 是正整数，且 q 整除 pnₘ−γ。对充分大的 m，pnₘ−γ 为正，下标 bnₘ+β 位于 0 与 anₘ 之间。上标 anₘ 的 q 进制数位全为 q−1，Lucas 同余给出该系数模 q 非零，所以模 pnₘ−γ 也非零。不同正整数 m 给出不同 nₘ。若 a = pᵘ−p 且 γ = 1，则 p+a = pᵘ，该证明所需的 q 不存在。冻结目标保留整个例外族，也只要求一个见证。https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=2 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=13\n\n关联 dossier 所列五份固定快照的 SHA-256 及 Git blob 标识均与其清单相符。上游提交 50f87a5ea580d2bba98f99482c9e322ec52522fe 的 SunDiagonalNondivisibility.claim 量化 k ≥ 3，其模数为 (k−1)n+1，上下标为 k²n 与 kn。其 result 和关联 Solution.lean 的转接面向论文印刷第 431 页定理 1.9 之后的对角问题。该声明的两个乘数都由同一个 k 决定，其模数的常数项为加一。本题的 a、b 独立量化，模数的常数项为减一。随附材料为本题提供冻结陈述及部分定理，完整猜想的证明状态据此登记为开放。实施件按源码静态比对。https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=3 https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/D5/S3/Combinatorics/BinomialBases/SunDiagonalNondivisibility.lean#L32-L34 https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/D5/S3/Combinatorics/BinomialBases/SunDiagonalNondivisibility.lean#L450-L451\n\n实际接受的格式由指定的 remark3Item2/request.json、response.json、after.json、disclosure.json 一起核对。提交回执为 HTTP 200，回读状态为 submitted，修订从 1 变为 2 且冻结源提交和目标摘要延续。披露记录的 outcome 为 accepted，披露的 objectId 及 agents 与回执及请求对应。从请求移除 agentDisclosure 后按键排序并紧凑序列化所得 SHA-256 为 777da0229f270153680a198c2ce62446aadd9f9033ddb265293263126be8daf2。回执正文按同一方式序列化所得 SHA-256 为 dec5b2abdeb65c70046d6bc5bbb15531437e4fa7ab63fdcf82549fd71c0040a6。两值分别等于披露记录的 requestDigest 和 responseDigest。本件与该已接受请求同形，使用双语三项纯文本 reading、逐字引文对、review_scope、supported、matches 及对应的逐条数学审计字段。",
+  "source_digest": "ada0da7cbfcfa38cb9b418c560128e5f3c831c02a6904b0bc266ed1490de87d6",
+  "target_id": "proposition"
+}
