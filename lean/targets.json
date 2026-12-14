@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "80f8c21695e89bdfcdf02e48e391aa1ebcb985a13af54869c88aa1a5b17a401b",
-      "source": {
-        "revision": "0c55291b9c59d7208923418a7d337121b6e87f6d",
-        "path": "README.md",
-        "sha256": "ada0da7cbfcfa38cb9b418c560128e5f3c831c02a6904b0bc266ed1490de87d6",
-        "authors": [
-          "Victor J. W. Guo",
-          "Christian Krattenthaler"
-        ],
-        "locator": "Conjecture Seven dot Two, quoted as Conjecture One dot One on printed page 429 of He and Yuan’s article.",
-        "prior_credit": "Guo and Krattenthaler posed the conjecture. He and Yuan prove that there are infinitely many witnesses when the upper-index multiplier differs from every value obtained by subtracting the prime from one of its powers of exponent at least two. He and Yuan also credit Yaqubi and Mirzavaziri with earlier partial results."
-      },
       "reading": {
         "en": {
           "statement": "For every odd prime $p$ and every pair of positive integers $a>b$, there exists a positive integer $n$ such that\n\n$$\\binom{an}{bn}\\not\\equiv 0 \\pmod{pn-1}.$$",
@@ -36,7 +23,44 @@
           "title": "Guo–Krattenthaler 关于线性模数下二项式系数非整除性的猜想",
           "value": "此猜想询问，在固定素数及二项式上下项的倍数参数后，线性模数是否可能在每个正整数指标处都整除该二项式系数。猜想涵盖 He 与 Yuan 的部分结果所留出的参数族。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "p = 3、a = 2、b = 1 是各参数的最小组合。n = 1 在题域中，此例的模数为 2 且 2 整除 C(2,1)。n = 2 时模数为 5 且 5 不整除 C(4,2) = 6。p = 2、b = 0、b ≥ a 与 n = 0 由对应条件排除。",
+        "correspondence": {
+          "conclusion": "对每个满足假设的三元组 p、a、b，至少有一个正整数 n 使 pn−1 不整除 C(an,bn)。n 可以依赖全部三个参数。",
+          "correspondence": "将原文对一对反例参数存在性的否定移入量词，得到对每对合格参数存在正整数 n 使整除失败。冻结 Target 第 4 行量化 p、a、b 并给出四个前提，第 5 行要求同一个见证 n 满足正性和自然数非整除。对正模数，整数模同余于零等价于整除，且自然数整除在转入整数时保持。",
+          "definitions": "原文引言将 C(N,K) 定义为 K ≤ N 时的普通二项式系数，K > N 时为零。目标使用 Nat.choose。题域内 0 < bn < an，按阶乘公式取值。模数是 p 与 n 的乘积减一，且至少为二。",
+          "hypotheses": "p 遍历所有奇素数。a 与 b 遍历所有满足 0 < b < a 的整数对。固定三者后，候选见证 n 遍历正整数。猜想的题域允许 p 整除 a 或 b，也允许 a 等于 pᵘ−p。",
+          "reviewer": "site-review-bFz_13Nt39sNXVQ0_psWRqaWIs8qECS7Ch6ihATEyOs",
+          "scope": "审查覆盖修订 1 的完整猜想、He–Yuan 的部分定理及其归功。定理 1.2 和推论 1.3 在附加条件下给出无穷多个见证。同文第 431 页另有 Sun 的对角问题，固定 Trureturing 实施件证明该对角问题。https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=2 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=3",
+          "source_statement": "Victor J. W. Guo 与 Christian Krattenthaler 的猜想 7.2 见 Yuqing He 与 Pingzhi Yuan 2024 年论文第 1 节引用的猜想 1.1。印刷第 429 页即 PDF 第 1 页。原文称，对任意奇素数 p，不存在一对正整数 a > b 使 C(an,bn) 对所有 n ≥ 1 均模 pn−1 同余于零。论文参考文献 [4] 给出原作者、2014 年期刊卷号及页码。https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=1 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=20"
+        },
+        "dependencies": "Target 的唯一导入是 Mathlib，命题使用自然数素性、奇性、次序、乘法、自然数减法、Nat.choose 和整除。与原文互译使用经典量词否定及正模数下同余于零与整除的等价。He–Yuan 的部分结果另用 Euler 定理与 Lucas 同余。https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=13",
+        "domains": "p、a、b、n 皆由自然数表示。Nat.Prime p 与 Odd p 表达奇素数。0 < b 与 b < a 蕴含 a > 0。0 < n 使系数的两个下标及模数为正。",
+        "evidence": {
+          "audit_sha256": "bfc2668df0bf911f0b4b04d3403ec6d1c4f7f41386caab551c8156a51e55f7cb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a4c3c70e161f41df62ed28586a885f634128d98bc9cd3735bf3d7f39138b2a1d"
+        },
+        "nonvacuity": "p = 3、a = 2、b = 1、n = 2 满足所有条件及结论。部分定理排除的族也包含合格参数，例如 p = 3、a = 6、b = 1，此时 a = 3²−3，n = 2 仍给出一个见证，因为 5 不整除 C(12,2) = 66。",
+        "preparer": "site-publication-0c55291b9c59d7208923418a7d337121b6e87f6d",
+        "reviewer": "site-review-bFz_13Nt39sNXVQ0_psWRqaWIs8qECS7Ch6ihATEyOs",
+        "source_sha256": "ada0da7cbfcfa38cb9b418c560128e5f3c831c02a6904b0bc266ed1490de87d6",
+        "target_digest": "80f8c21695e89bdfcdf02e48e391aa1ebcb985a13af54869c88aa1a5b17a401b"
+      },
+      "source": {
+        "authors": [
+          "Victor J. W. Guo",
+          "Christian Krattenthaler"
+        ],
+        "locator": "Conjecture Seven dot Two, quoted as Conjecture One dot One on printed page 429 of He and Yuan’s article.",
+        "path": "README.md",
+        "prior_credit": "Guo and Krattenthaler posed the conjecture. He and Yuan prove that there are infinitely many witnesses when the upper-index multiplier differs from every value obtained by subtracting the prime from one of its powers of exponent at least two. He and Yuan also credit Yaqubi and Mirzavaziri with earlier partial results.",
+        "revision": "0c55291b9c59d7208923418a7d337121b6e87f6d",
+        "sha256": "ada0da7cbfcfa38cb9b418c560128e5f3c831c02a6904b0bc266ed1490de87d6"
+      },
+      "state": "ready",
+      "target_digest": "80f8c21695e89bdfcdf02e48e391aa1ebcb985a13af54869c88aa1a5b17a401b"
     }
   }
 }
